@@ -58,12 +58,14 @@
       "authorizationServicesEnabled": false,
       "redirectUris": [
         "http://localhost:8080/login/oauth2/code/keycloak",
-        "http://100.64.28.118:*/login/oauth2/code/keycloak"
+        "http://100.64.28.118:8080/login/oauth2/code/keycloak",
+        "https://hpe-server.tail2bc124.ts.net/login/oauth2/code/keycloak"
       ],
       "webOrigins": [
         "http://localhost:5173",
         "http://localhost:3000",
-        "http://100.64.28.118:*"
+        "http://100.64.28.118:8080",
+        "https://hpe-server.tail2bc124.ts.net"
       ],
       "attributes": {
         "post.logout.redirect.uris": "http://localhost:5173##http://100.64.28.118:*"
@@ -127,6 +129,45 @@
             "access.token.claim": "true",
             "id.token.claim": "true",
             "introspection.token.claim": "true"
+          }
+        },
+        {
+          "name": "username",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "username",
+            "claim.name": "preferred_username",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "email",
+            "claim.name": "email",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "fullname",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-full-name-mapper",
+          "consentRequired": false,
+          "config": {
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
           }
         },
         {
