@@ -32,6 +32,8 @@ services:
       - "${KC_HOST_PORT:-8080}:8080"
     volumes:
       - ./keycloak:/opt/keycloak/data/import
+      # 테마 마운트 — git pull 로 받은 themes 가 바로 적용됨 (로컬·원격 공통)
+      - ./keycloak/themes:/opt/keycloak/themes
     depends_on:
       postgres:
         condition: service_healthy
