@@ -2,6 +2,7 @@
   "realm": "pkm-erp",
   "enabled": true,
   "displayName": "PKM ERP",
+  "loginTheme": "pkm",
   "registrationAllowed": false,
   "loginWithEmailAllowed": false,
   "duplicateEmailsAllowed": false,
@@ -71,17 +72,10 @@
         "post.logout.redirect.uris": "http://localhost:5173##http://100.64.28.118:*"
       },
       "defaultClientScopes": [
-        "web-origins",
-        "acr",
-        "profile",
-        "roles",
-        "email"
+        "roles"
       ],
       "optionalClientScopes": [
-        "address",
-        "phone",
-        "offline_access",
-        "microprofile-jwt"
+        "offline_access"
       ]
     },
     {
@@ -98,17 +92,39 @@
       "bearerOnly": false,
       "authorizationServicesEnabled": false,
       "defaultClientScopes": [
-        "web-origins",
-        "acr",
-        "profile",
-        "roles",
-        "email"
+        "roles"
       ],
       "optionalClientScopes": [
-        "address",
-        "phone",
-        "offline_access",
-        "microprofile-jwt"
+        "offline_access"
+      ]
+    },
+    {
+      "clientId": "pkm-mobile",
+      "name": "PKM Mobile App",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "implicitFlowEnabled": false,
+      "bearerOnly": false,
+      "authorizationServicesEnabled": false,
+      "redirectUris": [
+        "pkmapp://callback",
+        "http://localhost:*"
+      ],
+      "webOrigins": [
+        "*"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "roles"
+      ],
+      "optionalClientScopes": [
+        "offline_access"
       ]
     }
   ],
