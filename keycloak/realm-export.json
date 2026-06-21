@@ -71,7 +71,7 @@
         "https://hpe-server.tail2bc124.ts.net"
       ],
       "attributes": {
-        "post.logout.redirect.uris": "http://localhost:5173##http://100.64.28.118:*"
+        "post.logout.redirect.uris": "http://localhost:5174/*##http://100.64.28.118:*"
       },
       "protocolMappers": [
         {
