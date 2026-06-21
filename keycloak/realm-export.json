@@ -59,11 +59,13 @@
       "authorizationServicesEnabled": false,
       "redirectUris": [
         "http://localhost:8080/login/oauth2/code/keycloak",
+        "http://localhost:5174/login/oauth2/code/keycloak",
         "http://100.64.28.118:8080/login/oauth2/code/keycloak",
         "https://hpe-server.tail2bc124.ts.net/login/oauth2/code/keycloak"
       ],
       "webOrigins": [
         "http://localhost:5173",
+        "http://localhost:5174",
         "http://localhost:3000",
         "http://100.64.28.118:8080",
         "https://hpe-server.tail2bc124.ts.net"
@@ -208,6 +210,149 @@
           "view-realm"
         ]
       }
+    },
+    {
+      "id": "edc92676-1952-4992-82e6-9a937018fcd0",
+      "username": "t_admin",
+      "firstName": "관리자",
+      "lastName": "테스트",
+      "email": "t_admin@test.com",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "tenancy_type": [
+          "HQ"
+        ],
+        "tenancy_code": [
+          "WH-HQ-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test1234",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-pkm-erp",
+        "ADMIN"
+      ]
+    },
+    {
+      "id": "dd9c82f1-9414-4eb5-b312-1ff69524101d",
+      "username": "t_hqmanager",
+      "firstName": "본사매니저",
+      "lastName": "테스트",
+      "email": "t_hqmanager@test.com",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "tenancy_type": [
+          "HQ"
+        ],
+        "tenancy_code": [
+          "WH-HQ-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test1234",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-pkm-erp",
+        "HQ_MANAGER"
+      ]
+    },
+    {
+      "id": "612c201f-78a0-4a96-88e1-d0158af4ef19",
+      "username": "t_hqstaff",
+      "firstName": "본사직원",
+      "lastName": "테스트",
+      "email": "t_hqstaff@test.com",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "tenancy_type": [
+          "HQ"
+        ],
+        "tenancy_code": [
+          "WH-HQ-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test1234",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-pkm-erp",
+        "HQ_STAFF"
+      ]
+    },
+    {
+      "id": "b2d35276-10cc-4525-8150-d4e80272d940",
+      "username": "t_branchmanager",
+      "firstName": "지점매니저",
+      "lastName": "테스트",
+      "email": "t_branchmanager@test.com",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "tenancy_type": [
+          "BRANCH"
+        ],
+        "tenancy_code": [
+          "WH-BR-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test1234",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-pkm-erp",
+        "BRANCH_MANAGER"
+      ]
+    },
+    {
+      "id": "8c79f0b3-006d-41ce-b88e-4d3833e42ea2",
+      "username": "t_branchstaff",
+      "firstName": "지점직원",
+      "lastName": "테스트",
+      "email": "t_branchstaff@test.com",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": {
+        "tenancy_type": [
+          "BRANCH"
+        ],
+        "tenancy_code": [
+          "WH-BR-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test1234",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-pkm-erp",
+        "BRANCH_STAFF"
+      ]
     }
-  ]
+  ],
+  "attributes": {
+    "kc.user.profile.config": "{\"attributes\": [{\"name\": \"username\", \"displayName\": \"${username}\", \"validations\": {\"length\": {\"min\": 3, \"max\": 255}, \"username-prohibited-characters\": {}, \"up-username-not-idn-homograph\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"email\", \"displayName\": \"${email}\", \"validations\": {\"email\": {}, \"length\": {\"max\": 255}}, \"required\": {\"roles\": [\"user\"]}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"firstName\", \"displayName\": \"${firstName}\", \"validations\": {\"length\": {\"max\": 255}, \"person-name-prohibited-characters\": {}}, \"required\": {\"roles\": [\"user\"]}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"lastName\", \"displayName\": \"${lastName}\", \"validations\": {\"length\": {\"max\": 255}, \"person-name-prohibited-characters\": {}}, \"required\": {\"roles\": [\"user\"]}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}], \"groups\": [{\"name\": \"user-metadata\", \"displayHeader\": \"User metadata\", \"displayDescription\": \"Attributes, which refer to user metadata\"}], \"unmanagedAttributePolicy\": \"ENABLED\"}"
+  }
 }
