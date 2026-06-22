@@ -1,6 +1,6 @@
 # PKM Keycloak
 
-PKM ERP 시스템 인증 서버 (Keycloak 26.0)
+PKM ERP 시스템 인증 서버 (Keycloak 26.2.5)
 
 ## 실행
 
