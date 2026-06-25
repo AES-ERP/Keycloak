@@ -7,16 +7,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>현대 파츠 — 통합 부품 관리 시스템</title>
+  <title>Hyundai Parts — 통합 부품 관리 시스템</title>
   <link rel="icon" type="image/svg+xml" href="${url.resourcesPath}/img/favicon.svg">
   <link rel="stylesheet" href="${url.resourcesPath}/css/custom.css">
 </head>
 <body class="pkm-body">
   <main class="pkm-card">
     <!-- 로고 -->
-    <img class="pkm-logo" src="${url.resourcesPath}/img/favicon.svg" alt="현대 파츠" />
+    <img class="pkm-logo" src="${url.resourcesPath}/img/favicon.svg" alt="Hyundai Parts" />
 
-    <h1 class="pkm-title">현대 파츠</h1>
+    <h1 class="pkm-title">Hyundai Parts</h1>
     <p class="pkm-subtitle">통합 부품 관리 시스템 로그인</p>
 
     <#-- 에러 메시지 -->

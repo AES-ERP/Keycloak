@@ -7,14 +7,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>현대 파츠 — 비밀번호 변경</title>
+  <title>Hyundai Parts — 비밀번호 변경</title>
   <link rel="icon" type="image/svg+xml" href="${url.resourcesPath}/img/favicon.svg">
   <link rel="stylesheet" href="${url.resourcesPath}/css/custom.css">
 </head>
 <body class="pkm-body">
   <main class="pkm-card">
     <!-- 로고 -->
-    <img class="pkm-logo" src="${url.resourcesPath}/img/favicon.svg" alt="현대 파츠" />
+    <img class="pkm-logo" src="${url.resourcesPath}/img/favicon.svg" alt="Hyundai Parts" />
 
     <h1 class="pkm-title">비밀번호 변경</h1>
     <p class="pkm-subtitle">새 비밀번호를 입력해 주세요</p>
