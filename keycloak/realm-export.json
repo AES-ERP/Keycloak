@@ -117,21 +117,6 @@
             "id.token.claim": "false",
             "introspection.token.claim": "true"
           }
-        },
-        {
-          "name": "preferred_username (employee_number)",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-usermodel-attribute-mapper",
-          "consentRequired": false,
-          "config": {
-            "user.attribute": "employee_number",
-            "claim.name": "preferred_username",
-            "jsonType.label": "String",
-            "access.token.claim": "true",
-            "id.token.claim": "true",
-            "userinfo.token.claim": "true",
-            "introspection.token.claim": "true"
-          }
         }
       ]
     },
@@ -213,21 +198,6 @@
             "id.token.claim": "false",
             "introspection.token.claim": "true"
           }
-        },
-        {
-          "name": "preferred_username (employee_number)",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-usermodel-attribute-mapper",
-          "consentRequired": false,
-          "config": {
-            "user.attribute": "employee_number",
-            "claim.name": "preferred_username",
-            "jsonType.label": "String",
-            "access.token.claim": "true",
-            "id.token.claim": "true",
-            "userinfo.token.claim": "true",
-            "introspection.token.claim": "true"
-          }
         }
       ]
     },
@@ -275,21 +245,6 @@
             "access.token.claim": "true",
             "id.token.claim": "false",
             "userinfo.token.claim": "false",
-            "introspection.token.claim": "true"
-          }
-        },
-        {
-          "name": "preferred_username (employee_number)",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-usermodel-attribute-mapper",
-          "consentRequired": false,
-          "config": {
-            "user.attribute": "employee_number",
-            "claim.name": "preferred_username",
-            "jsonType.label": "String",
-            "access.token.claim": "true",
-            "id.token.claim": "true",
-            "userinfo.token.claim": "true",
             "introspection.token.claim": "true"
           }
         }
