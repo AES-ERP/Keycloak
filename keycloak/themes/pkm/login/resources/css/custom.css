@@ -79,23 +79,13 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* 로고 */
+/* 로고 (favicon.svg) */
 .pkm-logo {
   width: 64px;
   height: 64px;
   margin: 0;
-  border-radius: 16px;
-  background: var(--pkm-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 14px rgba(63, 78, 181, 0.35);
-}
-.pkm-logo-mark {
-  width: 16px;
-  height: 26px;
-  border-radius: 4px;
-  background: #fff;
+  object-fit: contain;
+  display: block;
 }
 
 /* 타이틀 그룹 */
@@ -169,12 +159,26 @@ body {
 /* 비밀번호 표시 버튼 */
 .pkm-eye {
   position: absolute;
-  right: 12px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
   background: none;
   border: none;
-  font-size: 16px;
   cursor: pointer;
-  opacity: 0.55;
+  color: var(--pkm-muted);
+  opacity: 0.8;
+  transition: opacity 0.15s, color 0.15s;
+}
+.pkm-eye:hover {
+  opacity: 1;
+  color: var(--pkm-text);
+}
+.pkm-eye-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 /* 로그인 버튼 */
@@ -257,10 +261,15 @@ body {
 /* 에러 알림 */
 .pkm-alert {
   width: 100%;
-  margin: 0 0 8px;
+  margin: 6px 0 16px;
   padding: 12px 14px;
   border-radius: 10px;
   font-size: 13px;
+  line-height: 1.4;
+}
+/* 입력 필드 바로 아래 인라인 에러는 입력칸과 띄움 */
+.pkm-field + .pkm-alert {
+  margin: 8px 0 4px;
 }
 .pkm-alert-error {
   background: #fdecec;

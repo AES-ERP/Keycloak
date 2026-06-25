@@ -14,9 +14,7 @@
 <body class="pkm-body">
   <main class="pkm-card">
     <!-- 로고 -->
-    <div class="pkm-logo" aria-hidden="true">
-      <span class="pkm-logo-mark"></span>
-    </div>
+    <img class="pkm-logo" src="${url.resourcesPath}/img/favicon.svg" alt="현대 파츠" />
 
     <h1 class="pkm-title">현대 파츠</h1>
     <p class="pkm-subtitle">통합 부품 관리 시스템 로그인</p>
@@ -48,7 +46,11 @@
                class="pkm-input"
                placeholder="••••••••"
                autocomplete="current-password" />
-        <button type="button" class="pkm-eye" id="togglePw" aria-label="비밀번호 표시">👁</button>
+        <button type="button" class="pkm-eye" id="togglePw" aria-label="비밀번호 표시">
+          <svg class="pkm-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
       </div>
 
       <!-- 로그인 버튼 -->
@@ -73,10 +75,16 @@
   </main>
 
   <script>
+    // eye / eye-off 아이콘 (Feather)
+    var PKM_EYE = '<svg class="pkm-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var PKM_EYE_OFF = '<svg class="pkm-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
     // 비밀번호 표시 토글
     document.getElementById('togglePw').addEventListener('click', function () {
       var pw = document.getElementById('password');
-      pw.type = pw.type === 'password' ? 'text' : 'password';
+      var show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      this.innerHTML = show ? PKM_EYE_OFF : PKM_EYE;
     });
   </script>
 </body>
