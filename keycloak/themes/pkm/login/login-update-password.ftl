@@ -21,9 +21,18 @@
     <h1 class="pkm-title">비밀번호 변경</h1>
     <p class="pkm-subtitle">새 비밀번호를 입력해 주세요</p>
 
-    <#-- 폼 단위 에러 메시지 -->
-    <#if message?? && message.summary?has_content && !messagesPerField.existsError('password','password-confirm')>
-      <div class="pkm-alert pkm-alert-${message.type}">
+    <#-- 강제 모드(PENDING 첫 로그인, required action) 안내.
+         KC 기본 영어 경고("You need to change your password...")를 한글로 대체.
+         자율 모드(MY-01/account 콘솔, isAppInitiatedAction)에서는 미노출. -->
+    <#if !(isAppInitiatedAction??)>
+      <div class="pkm-alert pkm-alert-warning">
+        보안을 위해 최초 로그인 시 비밀번호를 변경해야 합니다.
+      </div>
+    </#if>
+
+    <#-- 실제 에러(폼 단위) 메시지. 정보/경고성 summary 는 위에서 처리하므로 error 만 노출 -->
+    <#if message?? && message.type == 'error' && message.summary?has_content && !messagesPerField.existsError('password','password-confirm')>
+      <div class="pkm-alert pkm-alert-error">
         ${kcSanitize(message.summary)?no_esc}
       </div>
     </#if>
