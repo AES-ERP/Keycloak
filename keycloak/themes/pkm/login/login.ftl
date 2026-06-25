@@ -8,6 +8,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>현대 파츠 — 통합 부품 관리 시스템</title>
+  <link rel="icon" type="image/svg+xml" href="${url.resourcesPath}/img/favicon.svg">
   <link rel="stylesheet" href="${url.resourcesPath}/css/custom.css">
 </head>
 <body class="pkm-body">
