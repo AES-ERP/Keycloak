@@ -76,6 +76,17 @@
         </div>
       </#if>
 
+      <!-- 비밀번호 규칙 (입력값 실시간 검증, 백엔드 정책과 동일: 8자+영문+숫자) -->
+      <div class="pkm-rules" aria-live="polite">
+        <p class="pkm-rules-title">비밀번호 규칙</p>
+        <ul class="pkm-rules-list">
+          <li class="pkm-rule" data-rule="length"><span class="pkm-rule-mark" aria-hidden="true"></span>8자 이상</li>
+          <li class="pkm-rule" data-rule="letter"><span class="pkm-rule-mark" aria-hidden="true"></span>영문 포함</li>
+          <li class="pkm-rule" data-rule="digit"><span class="pkm-rule-mark" aria-hidden="true"></span>숫자 포함</li>
+          <li class="pkm-rule" data-rule="match"><span class="pkm-rule-mark" aria-hidden="true"></span>새 비밀번호 확인 일치</li>
+        </ul>
+      </div>
+
       <!-- 다른 세션 로그아웃 (KC 기본 제공 시) -->
       <#if isAppInitiatedAction?? || (logoutOtherSessions?? && logoutOtherSessions)>
         <label class="pkm-remember">
@@ -108,6 +119,27 @@
         btn.innerHTML = show ? PKM_EYE : PKM_EYE_OFF;
       });
     });
+
+    // 비밀번호 규칙 실시간 검증 — 충족 시 체크 표시
+    (function () {
+      var pw = document.getElementById('password-new');
+      var cf = document.getElementById('password-confirm');
+      var rules = {
+        length: function (v) { return v.length >= 8; },
+        letter: function (v) { return /[A-Za-z]/.test(v); },
+        digit:  function (v) { return /[0-9]/.test(v); },
+        match:  function (v) { return v.length > 0 && v === cf.value; }
+      };
+      function refresh() {
+        var v = pw.value;
+        document.querySelectorAll('.pkm-rule').forEach(function (li) {
+          li.classList.toggle('is-valid', rules[li.getAttribute('data-rule')](v));
+        });
+      }
+      pw.addEventListener('input', refresh);
+      cf.addEventListener('input', refresh);
+      refresh();
+    })();
   </script>
 </body>
 </html>
