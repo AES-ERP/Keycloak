@@ -147,8 +147,8 @@ EOF
     echo "    keep existing employee_number mapper"
   fi
 
-  is_svc=0; for s in "${SVC_ACCT_CLIENTS[@]}"; do [ "$s" = "$c" ] && is_svc=1; done
-  if [ "$is_svc" = "1" ]; then
+  # 모든 client 에 username 폴백(priority=10). username==사번이라 폴백 값도 항상 사번.
+  # employee_number 누락 시에도 preferred_username 이 비지 않아 oauth2 로그인 실패를 영구 차단.
     exists_fb="$(printf '%s' "$before" | FB="$FALLBACK_MAPPER_NAME" python3 -c '
 import sys,os,json
 fb=os.environ["FB"]
@@ -174,11 +174,10 @@ for m in json.load(sys.stdin):
   }
 }
 EOF
-      echo "    created $FALLBACK_MAPPER_NAME (service-account fallback)"
+      echo "    created $FALLBACK_MAPPER_NAME (username fallback)"
     else
       echo "    keep existing fallback"
     fi
-  fi
 
   after="$(kc get "clients/$cid/protocol-mappers/models" -r "$REALM")"
   dup_ids="$(printf '%s' "$after" | NM="$NEW_MAPPER_NAME" FB="$FALLBACK_MAPPER_NAME" python3 -c '

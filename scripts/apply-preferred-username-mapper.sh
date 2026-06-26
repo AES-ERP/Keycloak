@@ -174,9 +174,11 @@ EOF
     echo "    keep existing employee_number mapper: $exists_new"
   fi
 
-  # 4b) service-account client 은 username 폴백(낮은 priority)도 둔다.
-  is_svc=0; for s in "${SVC_ACCT_CLIENTS[@]}"; do [ "$s" = "$c" ] && is_svc=1; done
-  if [ "$is_svc" = "1" ]; then
+  # 4b) 모든 client 에 username 폴백(priority=10)도 둔다.
+  #     username==사번이라 폴백 값도 항상 사번. employee_number(priority=100)가 있으면 그게 이기고,
+  #     없으면(앱 누락/신규 유저) username 이 채워 preferred_username 이 비지 않는다 →
+  #     게이트웨이 oauth2 invalid_user_info_response(로그인 실패/💿 404/루프) 영구 차단.
+  #     (service-account 는 username 이 client명이라 원래도 이 폴백이 유일 소스.)
     exists_fb="$(printf '%s' "$before" | FB="$FALLBACK_MAPPER_NAME" python3 -c '
 import sys,os,json
 fb=os.environ["FB"]
@@ -202,11 +204,10 @@ for m in json.load(sys.stdin):
   }
 }
 EOF
-      echo "    created $FALLBACK_MAPPER_NAME (service-account fallback, priority=10)"
+      echo "    created $FALLBACK_MAPPER_NAME (username fallback, priority=10)"
     else
-      echo "    keep existing service-account fallback: $exists_fb"
+      echo "    keep existing username fallback: $exists_fb"
     fi
-  fi
 
   # 4c) 우리 두 매퍼 외에 preferred_username 을 내는 잉여 dedicated 매퍼 제거(중복 충돌 정리).
   after="$(kc get "clients/$cid/protocol-mappers/models" -r "$REALM")"
