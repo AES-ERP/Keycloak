@@ -4,7 +4,7 @@
   "displayName": "PKM ERP",
   "loginTheme": "pkm",
   "registrationAllowed": false,
-  "loginWithEmailAllowed": false,
+  "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
   "resetPasswordAllowed": true,
   "editUsernameAllowed": false,
