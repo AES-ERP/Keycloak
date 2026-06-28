@@ -469,14 +469,6 @@
           "userSetupAllowed": false,
           "flowAlias": "mobile-browser-forms",
           "autheticatorFlow": true
-        },
-        {
-          "authenticatorFlow": true,
-          "requirement": "CONDITIONAL",
-          "priority": 40,
-          "userSetupAllowed": false,
-          "flowAlias": "mobile-browser-allowlist",
-          "autheticatorFlow": true
         }
       ]
     },
@@ -502,6 +494,14 @@
           "priority": 20,
           "userSetupAllowed": false,
           "flowAlias": "mobile-browser-otp",
+          "autheticatorFlow": true
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 30,
+          "userSetupAllowed": false,
+          "flowAlias": "mobile-browser-allowlist",
           "autheticatorFlow": true
         }
       ]
